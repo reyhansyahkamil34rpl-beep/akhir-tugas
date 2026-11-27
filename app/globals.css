@@ -1,15 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ios-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  background-color: #f2f2f7;
+  color: #1c1c1e;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Efek Dynamic Island iOS */
+.dynamic-island {
+  background: #000000;
+  box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.45s var(--ios-bounce);
+}
+
+.dynamic-island:hover {
+  transform: scale(1.03);
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+/* Efek Kaca Transparan ala iOS */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.ios-glass-dark {
+  background: rgba(24, 28, 36, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Animasi Equalizer di Dynamic Island */
+@keyframes eq {
+
+  0%,
+  100% {
+    height: 4px;
+  }
+
+  50% {
+    height: 13px;
+  }
+}
+
+.eq-bar {
+  width: 2.5px;
+  border-radius: 99px;
+  background: #ff9500;
+  animation: eq 1s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+  background: #ffcc00;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.4s;
+  background: #34c759;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
 @media (prefers-color-scheme: dark) {
